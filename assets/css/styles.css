@@ -1,0 +1,1310 @@
+/* ==========================================================================
+   Virtuistic Violin Teachers — stylesheet
+   One file, organised top to bottom:
+     1. Design tokens      5. Header & navigation
+     2. Reset & base       6. Hero
+     3. Layout             7. Components (cards, rates, FAQ, bios)
+     4. Typography         8. Footer
+                           9. Motion & accessibility
+   ========================================================================== */
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   Colours are pulled from the instrument itself: dark scroll, warm varnish,
+   aged maple. Change a value here and it updates across the whole site.
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --ink: #1c1520;
+  --ink-soft: #3a2f3d;
+  --muted: #6f6370;
+  --plum: #5a2a4e;
+  --plum-deep: #2b1127;
+  --plum-tint: #f4ecf2;
+  --amber: #b06f33;
+  --amber-bright: #d99450;
+  --amber-tint: #fbf1e4;
+  --cream: #fbf7f2;
+  --surface: #ffffff;
+  --line: rgba(28, 21, 32, 0.1);
+  --line-strong: rgba(28, 21, 32, 0.18);
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+
+  /* Spacing rhythm */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.75rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --space-2xl: 7.5rem;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Depth — soft and warm, never grey */
+  --shadow-sm: 0 1px 2px rgba(43, 17, 39, 0.06),
+    0 4px 12px rgba(43, 17, 39, 0.05);
+  --shadow: 0 2px 4px rgba(43, 17, 39, 0.05),
+    0 12px 32px rgba(43, 17, 39, 0.09);
+  --shadow-lg: 0 4px 8px rgba(43, 17, 39, 0.06),
+    0 28px 60px rgba(43, 17, 39, 0.14);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 72px;
+}
+
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchor links land below the sticky header rather than under it */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--plum);
+  text-decoration-color: rgba(90, 42, 78, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+
+a:hover {
+  color: var(--amber);
+  text-decoration-color: currentColor;
+}
+
+ul,
+ol {
+  padding-left: 1.15em;
+}
+
+/* One visible, consistent focus ring everywhere. Never remove this —
+   it is how keyboard users know where they are on the page. */
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Screen-reader-only text: present for assistive tech, invisible on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard users get a "skip to content" link on the very first Tab press */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-sm);
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--plum-deep);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+  transition: top 0.2s var(--ease);
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  color: #fff;
+}
+
+/* ==========================================================================
+   3. LAYOUT
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.container--narrow {
+  max-width: 780px;
+}
+
+.section {
+  padding-block: clamp(var(--space-xl), 10vw, var(--space-2xl));
+}
+
+.section--tight {
+  padding-block: clamp(var(--space-lg), 7vw, var(--space-xl));
+}
+
+/* Alternating background bands give the long pages rhythm */
+.section--surface {
+  background: var(--surface);
+}
+
+.section--plum {
+  background: var(--plum-deep);
+  color: #f3e9f0;
+}
+
+.section--plum .section-title,
+.section--plum h2,
+.section--plum h3 {
+  color: #fff;
+}
+
+.section--plum .lead,
+.section--plum p {
+  color: rgba(243, 233, 240, 0.82);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(var(--space-md), 5vw, var(--space-lg));
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/* ==========================================================================
+   4. TYPOGRAPHY
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 var(--space-sm);
+  /* Fraunces is a variable font — a touch of optical sizing at large sizes */
+  font-variation-settings: "SOFT" 20, "WONK" 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 var(--space-sm);
+  color: var(--ink-soft);
+}
+
+.lead {
+  font-size: clamp(1.075rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Small uppercase label that sits above a heading */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.section--plum .eyebrow {
+  color: var(--amber-bright);
+}
+
+/* Amber underline drawn beneath one word in a heading */
+.accent {
+  color: var(--plum);
+  background-image: linear-gradient(
+    transparent 62%,
+    rgba(217, 148, 80, 0.42) 62%
+  );
+  background-repeat: no-repeat;
+}
+
+.section--plum .accent {
+  color: #fff;
+}
+
+/* ==========================================================================
+   5. BUTTONS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease), color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--plum);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background: var(--plum-deep);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.btn--accent {
+  background: var(--amber);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--accent:hover {
+  background: #995f2b;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn--ghost:hover {
+  background: var(--surface);
+  color: var(--plum);
+  border-color: var(--plum);
+}
+
+/* On dark backgrounds */
+.section--plum .btn--ghost,
+.hero .btn--ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.section--plum .btn--ghost:hover,
+.hero .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: var(--space-md);
+}
+
+.btn-row--center {
+  justify-content: center;
+}
+
+/* The small arrow inside buttons nudges forward on hover */
+.btn svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   6. HEADER & NAVIGATION
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 247, 242, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+/* main.js adds .is-scrolled once the page moves, which separates the
+   header from the content underneath it */
+.site-header.is-scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 4px 24px rgba(43, 17, 39, 0.06);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.brand:hover {
+  color: var(--plum);
+}
+
+.brand__mark {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--plum);
+  border-radius: 11px;
+  color: var(--amber-bright);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand__text small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav a {
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.nav a:hover {
+  color: var(--plum);
+  background: var(--plum-tint);
+}
+
+/* aria-current="page" marks the page you're on — styled, not just semantic */
+.nav a[aria-current="page"] {
+  color: var(--plum);
+  font-weight: 600;
+  background: var(--plum-tint);
+}
+
+.nav .btn {
+  margin-left: 0.4rem;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.95rem;
+}
+
+.nav .btn:hover {
+  background: var(--plum-deep);
+  color: #fff;
+}
+
+.nav-toggle {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+}
+
+/* Hamburger morphs into an X when the menu is open */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: var(--space-sm) clamp(1.25rem, 5vw, 2.5rem) var(--space-md);
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    /* Hidden by default on mobile; main.js toggles [data-open] */
+    display: none;
+  }
+
+  .nav[data-open="true"] {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+  }
+
+  .nav .btn {
+    margin: 0.5rem 0 0;
+    padding: 0.95rem 1.35rem;
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   7. HERO
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+      120% 120% at 85% 0%,
+      #6b3159 0%,
+      transparent 55%
+    ),
+    linear-gradient(160deg, #3b1a34 0%, var(--plum-deep) 55%, #1d0b1a 100%);
+  color: #fff;
+  padding-block: clamp(var(--space-xl), 12vw, 8rem);
+}
+
+/* Oversized decorative f-hole, bled off the right edge */
+.hero__ornament {
+  position: absolute;
+  top: 50%;
+  right: -6%;
+  width: min(46vw, 560px);
+  transform: translateY(-50%);
+  color: var(--amber-bright);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__inner {
+  max-width: 680px;
+}
+
+.hero h1 {
+  color: #fff;
+  margin-bottom: var(--space-md);
+  text-wrap: balance;
+}
+
+.hero .lead {
+  color: rgba(243, 233, 240, 0.85);
+  max-width: 54ch;
+}
+
+.hero .eyebrow {
+  color: var(--amber-bright);
+}
+
+/* Trust markers under the hero buttons */
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 5vw, 3.25rem);
+  margin-top: clamp(var(--space-lg), 6vw, var(--space-xl));
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero__fact strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--amber-bright);
+}
+
+.hero__fact span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: rgba(243, 233, 240, 0.72);
+}
+
+/* Compact hero used on the inner pages */
+.page-hero {
+  background: linear-gradient(160deg, #3b1a34 0%, var(--plum-deep) 100%);
+  color: #fff;
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  text-align: center;
+}
+
+.page-hero h1 {
+  color: #fff;
+  max-width: 20ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.page-hero .lead {
+  max-width: 58ch;
+  margin-inline: auto;
+  color: rgba(243, 233, 240, 0.85);
+}
+
+.page-hero .eyebrow {
+  color: var(--amber-bright);
+}
+
+/* ==========================================================================
+   8. CARDS & COMPONENTS
+   ========================================================================== */
+
+.card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(90, 42, 78, 0.22);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-sm);
+  background: var(--amber-tint);
+  border-radius: 14px;
+  color: var(--amber);
+}
+
+/* --- Numbered "how it works" steps ---------------------------------- */
+
+.step {
+  position: relative;
+  padding-top: var(--space-sm);
+}
+
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: var(--space-sm);
+  background: var(--plum);
+  color: #fff;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.section--plum .step__num {
+  background: var(--amber);
+}
+
+/* --- Teacher bios ---------------------------------------------------- */
+
+.bio {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.bio__photo {
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--plum-tint);
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Placeholder shown until a real photo is dropped in */
+.bio__photo--placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--plum);
+  opacity: 0.55;
+}
+
+.bio h3 {
+  margin-bottom: 0.15rem;
+}
+
+.bio__role {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.bio__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bio__tags li {
+  padding: 0.35rem 0.8rem;
+  background: var(--plum-tint);
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--plum);
+}
+
+@media (max-width: 620px) {
+  .bio {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+/* --- Rate cards ------------------------------------------------------- */
+
+.rate {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.rate:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* The middle "most popular" card sits forward of the other two */
+.rate--featured {
+  background: linear-gradient(165deg, #ffffff 0%, var(--amber-tint) 100%);
+  border-color: rgba(176, 111, 51, 0.4);
+  box-shadow: var(--shadow);
+}
+
+.rate__badge {
+  align-self: flex-start;
+  margin-bottom: 0.9rem;
+  padding: 0.32rem 0.85rem;
+  background: var(--amber);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rate__name {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.rate__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.rate__amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--plum);
+}
+
+.rate__unit {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.rate__features {
+  flex: 1;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+}
+
+.rate__features li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* Amber checkmark drawn in CSS — no icon font needed */
+.rate__features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 0.95rem;
+  height: 0.5rem;
+  border-left: 2px solid var(--amber);
+  border-bottom: 2px solid var(--amber);
+  transform: rotate(-45deg);
+  border-radius: 1px;
+}
+
+/* --- Booking embed ---------------------------------------------------- */
+
+.booking {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.booking__frame {
+  width: 100%;
+  min-height: 640px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+/* Shown instead of the calendar until bookingUrl is set in config.js */
+.booking__fallback {
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.booking__fallback .card__icon {
+  margin-inline: auto;
+}
+
+.booking__fallback p {
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+.booking__note {
+  margin-top: var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- FAQ accordion ---------------------------------------------------- */
+
+.faq {
+  max-width: 800px;
+  margin-inline: auto;
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 1.35rem 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.faq__question:hover {
+  color: var(--plum);
+}
+
+/* Plus sign that rotates into a minus when open */
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--plum-tint);
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 2px;
+  background: var(--plum);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq__question[aria-expanded="true"] .faq__icon {
+  background: var(--amber);
+}
+
+.faq__question[aria-expanded="true"] .faq__icon::before,
+.faq__question[aria-expanded="true"] .faq__icon::after {
+  background: #fff;
+}
+
+.faq__question[aria-expanded="true"] .faq__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+/* Height is animated via a grid track — works without knowing the height */
+.faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.faq__answer > div {
+  overflow: hidden;
+}
+
+.faq__item.is-open .faq__answer {
+  grid-template-rows: 1fr;
+}
+
+.faq__answer p {
+  margin: 0 0 1.35rem;
+  padding-right: clamp(0rem, 5vw, 3rem);
+  color: var(--muted);
+}
+
+/* --- Call-to-action band ---------------------------------------------- */
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+  background: linear-gradient(140deg, var(--plum) 0%, var(--plum-deep) 100%);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.cta h2 {
+  color: #fff;
+  max-width: 18ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.cta p {
+  max-width: 52ch;
+  margin-inline: auto;
+  color: rgba(243, 233, 240, 0.85);
+}
+
+.cta__ornament {
+  position: absolute;
+  bottom: -30%;
+  left: -8%;
+  width: min(38vw, 340px);
+  color: var(--amber-bright);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* --- Prose block (About page story) ----------------------------------- */
+
+.prose p {
+  font-size: 1.075rem;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pull-quote */
+.quote {
+  margin: var(--space-lg) 0 0;
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+  border-left: 3px solid var(--amber);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--plum);
+}
+
+.quote p {
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+
+/* --- Contact block ---------------------------------------------------- */
+
+.contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.contact-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+
+.site-footer {
+  padding-block: var(--space-xl) var(--space-md);
+  background: var(--plum-deep);
+  color: rgba(243, 233, 240, 0.72);
+}
+
+.site-footer a {
+  color: rgba(243, 233, 240, 0.86);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--amber-bright);
+}
+
+.site-footer .brand {
+  color: #fff;
+}
+
+.site-footer .brand:hover {
+  color: #fff;
+}
+
+.site-footer .brand__text small {
+  color: rgba(243, 233, 240, 0.6);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: var(--space-lg);
+}
+
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+.footer-about p {
+  max-width: 34ch;
+  margin: var(--space-sm) 0 0;
+  font-size: 0.95rem;
+  color: rgba(243, 233, 240, 0.7);
+}
+
+.footer-col h4 {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(243, 233, 240, 0.5);
+}
+
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.55rem;
+  font-size: 0.95rem;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.87rem;
+  color: rgba(243, 233, 240, 0.55);
+}
+
+/* ==========================================================================
+   10. MOTION & ACCESSIBILITY
+   ========================================================================== */
+
+/* Elements fade up as they scroll into view. main.js adds .is-visible.
+   If JavaScript never runs, the fallback below keeps everything visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered delays for items in a row */
+.reveal[data-delay="1"] { transition-delay: 0.08s; }
+.reveal[data-delay="2"] { transition-delay: 0.16s; }
+.reveal[data-delay="3"] { transition-delay: 0.24s; }
+
+/* No JavaScript? Show everything immediately rather than a blank page. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect the operating-system "reduce motion" setting. Some people get
+   motion sickness from scroll animation — this turns all of it off. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn:hover,
+  .card:hover,
+  .rate:hover {
+    transform: none;
+  }
+}
+
+/* Print: drop the furniture, keep the words */
+@media print {
+  .site-header,
+  .site-footer,
+  .hero__ornament,
+  .cta__ornament,
+  .btn {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
