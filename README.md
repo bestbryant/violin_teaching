@@ -76,7 +76,7 @@ git init
 git add .
 git commit -m "Virtuistic Violin Teachers website"
 git branch -M main
-git remote add origin https://github.com/<username>/<repo-name>.git
+git remote add origin https://github.com/bestbryant/violin_teaching.git
 git push -u origin main
 ```
 
@@ -84,7 +84,7 @@ Then in the repo on github.com: **Settings → Pages → Source: Deploy from a
 branch → `main` / `(root)` → Save**.
 
 About a minute later the site is live at
-`https://<username>.github.io/<repo-name>/`.
+`https://bestbryant.github.io/violin_teaching/`.
 
 **Every update after that:**
 
